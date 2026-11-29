@@ -58,7 +58,7 @@
 
 
 
-#1
+# 1
 # try:
 #     print("A")
 #     x = 10 / 0
@@ -67,7 +67,7 @@
 #     print("C")
 # print("D")
 
-#2
+# 2
 
 # try:
 #     x = int("50")
@@ -80,7 +80,7 @@
 #     print("End")
 
 
-#3
+# 3
 
 # try:
 #     x = int("abc")
@@ -92,7 +92,7 @@
 # finally:
 #     print("D")
 
-#4
+# 4
 # try:
 #     print(10 / 2)
 # except ZeroDivisionError:
@@ -100,7 +100,7 @@
 # finally:
 #     print("Done")
 
-#5
+# 5
 
 # try:
 #     x = 10
@@ -116,7 +116,7 @@
 #     print("Finished")
 
 
-#10
+# 10
 # try:
 #     a = int("10")
 #     b = int("hello")
@@ -133,7 +133,7 @@
 
 
 
-#ZeroDivisionError
+# ZeroDivisionError
 
 # class User(Exception):
 
@@ -177,7 +177,7 @@
 
 
 
-#License Eligibility
+# License Eligibility
 
 # class License(Exception):
 
@@ -197,21 +197,238 @@
 # l1.info()
 
 
-#Accept Marks from user
+# Accept Marks from user
 
-class Student():
-    def accept(self):
+# class Student():
+#     def accept(self):
          
-        try:    
-            marks=int(input("Enter Your Marks:"))
-            if marks<0 or marks>100:
-                raise ValueError("Invalid Marks!") 
+#         try:    
+#             marks=int(input("Enter Your Marks:"))
+#             if marks<0 or marks>100:
+#                 raise ValueError("Invalid Marks!") 
 
-        except ValueError as v:
-            print("ValueError",v)
+#         except ValueError as v:
+#             print("ValueError",v)
 
-        else:
-            print("you are pass")
-s1=Student()
-s1.accept()
-    
+#         else:
+#             print("you are pass")
+# s1=Student()
+# s1.accept()
+
+
+# 6.Sequential execution
+# import time
+
+# def task1():
+#     print("task 1 started")
+#     time.sleep(2)
+#     print("task one completed")
+
+# def task2():
+#     print("task 2 started")
+#     time.sleep(2)
+#     print("task 2 completed")
+
+# task1()
+# task2()
+
+# 7.Creating a Thread:Thread() and target
+
+# import threading
+
+# def greet():
+#     print("Hello from the thread")
+
+# t1=threading.Thread(target=greet)
+
+
+# 8.start()--- start a thread
+
+# import threading
+
+# def greet():
+#     print("Hello from thread")
+# t1=threading.Thread(target=greet)
+# t1.start()
+# print("Main program continues")
+
+# 9.sleep() -- Pause Execution
+
+# import time 
+
+# print("start")
+# time.sleep(1)
+# print("After waiting")
+
+
+# 10.Running two threads
+
+# import threading
+# import time
+
+# def task1():
+#     print("task 1 started")
+#     time.sleep(2)
+#     print("task 1 completed")
+
+# def task2():
+#     print("task 2 started")
+#     time.sleep(2)
+#     print("task 2 completed")
+
+# t1=threading.Thread(target=task1)
+# t2=threading.Thread(target=task2)
+# t1.start()
+# t2.start()
+
+# 11.join() -- wait for a thread to finish
+
+# import threading
+# import time
+
+# def task():
+#     print("task started")
+#     time.sleep(2)
+#     print("task completed")
+
+# t1=threading.Thread(target=task)
+# t1.start()
+# t1.join()
+# print("Main program ended")
+
+# using join() with two threads
+
+# import threading
+# import time
+
+# def task1():
+#     print("task 1 started")
+#     time.sleep(2)
+#     print("task 1 completed")
+
+# def task2():
+#     print("task 2 started")
+#     time.sleep(2)
+#     print("task 2 completed")
+
+# t1=threading.Thread(target=task1)
+# t2=threading.Thread(target=task2)
+
+# t1.start()
+# t2.start()
+
+# t1.join()
+# t2.join()
+# print("Both task finished")
+
+
+# 13.Synchronizing Threads
+
+# import threading
+
+# counter = 0
+
+# def increase_counter():
+#     global counter
+#     for _ in range (100000):
+#         counter+=1
+
+# t1 = threading.Thread(target=increase_counter)
+# t2 = threading.Thread(target=increase_counter)
+
+# t1.start()
+# t2.start()
+# t1.join()
+# t2.join()
+
+# print("counter:",counter)
+
+
+# Lock() -- Protect Shared Data
+
+# import threading
+
+# counter = 0
+# lock = threading.Lock()
+
+# def increase_counter():
+#     global counter
+#     for _ in range(100000):
+#         with lock:
+#             counter += 1
+
+# t1 = threading.Thread(target=increase_counter)
+# t2 = threading.Thread(target=increase_counter)
+
+# t1.start()
+# t2.start()
+# t1.join()
+# t2.join()
+
+# print("Counter:", counter)
+
+# 14. acquire() and release() (manual Locking)
+
+# practice 1
+
+# import threading
+# import time
+
+# def task1():
+#     print("task 1 started")
+#     time.sleep(2)
+#     print("task 2 completed")
+
+# def task2():
+#     print("task 2 started")
+#     time.sleep(2)
+#     print("task 2 completed")
+
+# t1=threading.Thread(target=task1)
+# t2=threading.Thread(target=task2)
+# t1.start()
+# t2.start()
+# t1.join()
+# t1.join()
+
+#2
+
+# import threading
+
+# def display(name):
+#     print(f"student name is {name}")
+# t1=threading.Thread(target=display,args=("prasad",))
+# t1.start()
+
+
+
+import threading 
+import time
+
+def download_file():
+    print("File Downloading...")
+    time.sleep(2)
+    print("File Downloaded Successfully")
+
+def send_email():
+    print("Sending Email...")
+    time.sleep(3)
+    print("Email sent Successfully") 
+
+def generate_report():
+    print("Generating Report...")
+    time.sleep(4) 
+    print("Report Generated Successfully")
+
+t1=threading.Thread(target=download_file)
+t2=threading.Thread(target=send_email)
+t3=threading.Thread(target=generate_report)
+
+t1.start()
+t2.start()
+t3.start()
+
+t1.join()
+t2.join()
+t3.join()
+
