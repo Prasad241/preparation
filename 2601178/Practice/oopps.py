@@ -9,7 +9,7 @@
 # s1=Student()
 
 # print(show())
-# s2=Student()
+
 
 
 
@@ -102,34 +102,34 @@
 
 # 5
 
-# try:
-#     x = 10
-#     y = 0
-#     print(x / y)
-# except ValueError:
-#     print("Value Error")
-# except ZeroDivisionError:
-#     print("Zero Division")
-# else:
-#     print("Success")
-# finally:
-#     print("Finished")
+try:
+    x = 10
+    y = 0
+    print(x / y)
+except ValueError:
+    print("Value Error")
+except ZeroDivisionError:
+    print("Zero Division")
+else:
+    print("Success")
+finally:
+    print("Finished")
 
 
-# 10
-# try:
-#     a = int("10")
-#     b = int("hello")
-#     c = 10 / 0
-# except ZeroDivisionError:
-#     print("Zero")
-# except ValueError:
-#     print("Value")
-# else:
-#     print("Else")
-# finally:
-#     print("Finally")
-# print("End")
+10
+try:
+    a = int("10")
+    b = int("hello")
+    c = 10 / 0
+except ZeroDivisionError:
+    print("Zero")
+except ValueError:
+    print("Value")
+else:
+    print("Else")
+finally:
+    print("Finally")
+print("End")
 
 
 
@@ -371,27 +371,27 @@
 
 # practice 1
 
-# import threading
-# import time
+import threading
+import time
 
-# def task1():
-#     print("task 1 started")
-#     time.sleep(2)
-#     print("task 2 completed")
+def task1():
+    print("task 1 started")
+    time.sleep(2)
+    print("task 2 completed")
 
-# def task2():
-#     print("task 2 started")
-#     time.sleep(2)
-#     print("task 2 completed")
+def task2():
+    print("task 2 started")
+    time.sleep(2)
+    print("task 2 completed")
 
-# t1=threading.Thread(target=task1)
-# t2=threading.Thread(target=task2)
-# t1.start()
-# t2.start()
-# t1.join()
-# t1.join()
+t1=threading.Thread(target=task1)
+t2=threading.Thread(target=task2)
+t1.start()
+t2.start()
+t1.join()
+t1.join()
 
-#2
+# 2
 
 # import threading
 
@@ -402,33 +402,34 @@
 
 
 
-import threading 
-import time
+# import threading 
+# import time
 
-def download_file():
-    print("File Downloading...")
-    time.sleep(2)
-    print("File Downloaded Successfully")
+# def download_file():
+#     print("File Downloading...")
+#     time.sleep(2)
+#     print("File Downloaded Successfully")
 
-def send_email():
-    print("Sending Email...")
-    time.sleep(3)
-    print("Email sent Successfully") 
+# def send_email():
+#     print("Sending Email...")
+#     time.sleep(3)
+#     print("Email sent Successfully") 
 
-def generate_report():
-    print("Generating Report...")
-    time.sleep(4) 
-    print("Report Generated Successfully")
+# def generate_report():
+#     print("Generating Report...")
+#     time.sleep(4) 
+#     print("Report Generated Successfully")
 
-t1=threading.Thread(target=download_file)
-t2=threading.Thread(target=send_email)
-t3=threading.Thread(target=generate_report)
+# t1=threading.Thread(target=download_file)
+# t2=threading.Thread(target=send_email)
+# t3=threading.Thread(target=generate_report)
 
-t1.start()
-t2.start()
-t3.start()
+# t1.start()
+# t2.start()
+# t3.start()
 
-t1.join()
-t2.join()
-t3.join()
+# t1.join()
+# t2.join()
+# t3.join()
+
 

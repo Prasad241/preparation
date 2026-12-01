@@ -115,3 +115,5 @@ b1.insert(40)
 print(b1.root.data)
 print(b1.root.left.data)
 print(b1.root.right.data)
+
+
