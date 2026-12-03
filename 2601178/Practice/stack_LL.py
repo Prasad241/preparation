@@ -20,6 +20,16 @@ class Stack:
             print(current.data)
             current=current.next
 
+    def search(self, search):
+        current = self.top
+
+        while current:
+            if current.data == search:
+                print("found")
+                return
+            current = current.next
+        print("Not Found")
+
 s1=Stack()
 s1.push(10)
 s1.push(20)
@@ -28,3 +38,4 @@ s1.push(40)
 s1.push(50)
 s1.pop
 s1.display()
+s1.search(20)
