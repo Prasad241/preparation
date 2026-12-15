@@ -42,3 +42,4 @@ def insert(root, key):
         return left_rotate(root)
 
     return root
+ 

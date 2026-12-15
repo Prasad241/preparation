@@ -51,31 +51,31 @@ def generate_report(student):
 
 # Q2. Create Object
 # try:
-s1 = Student(101, "Prasad", 85)
+    s1 = Student(101, "Prasad", 85)
 
-s1.display()
+    s1.display()
 
-#     # Q3. Getter and Setter
-#     print("\nOld Marks:", s1.get_marks())
+    # Q3. Getter and Setter
+    print("\nOld Marks:", s1.get_marks())
 
-#     s1.set_marks(90)
+    s1.set_marks(90)
 
-#     print("Updated Marks:", s1.get_marks())
+    print("Updated Marks:", s1.get_marks())
 
-#     # Q5. Exception Handling
-#     try:
-#         s1.set_marks(110)
-#     except ValueError as e:
-#         print("Invalid Marks:", e)
+    # Q5. Exception Handling
+    try:
+        s1.set_marks(110)
+    except ValueError as e:
+        print("Invalid Marks:", e)
 
 #     # Q6. Admission Date
-#     print("Admission Date:", s1.admission_date)
+    print("Admission Date:", s1.admission_date)
 
 #     # Q7. Imported Module
-#     print("Grade:", calculate_grade(s1.get_marks()))
+    print("Grade:", calculate_grade(s1.get_marks()))
 
 #     # Q8. Thread
-#     t1 = threading.Thread(target=generate_report, args=(s1,))
+    t1 = threading.Thread(target=generate_report, args=(s1,))
 
 #     t1.start()
 #     t1.join()
