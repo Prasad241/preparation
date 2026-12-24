@@ -50,42 +50,42 @@ sort_df = df.sort_values(
 )
 print(sort_df)
 
-Data Transformation
-Handling missing and duplicates values
+#Data Transformation
+#Handling missing and duplicates values
 
 
-data = {
-    "Name" : ["Rohan","Harshita","Chitra", "Rohan", "Ameya", "Chitra" ],
-    "Marks" : [85,75,None,85,None,74],
-    "Attendance" : [72,56,None,85,72,None]
-}
-
-df = pd.DataFrame(data)
-
-#Identify Missing values
-print(df.isnull())
-
-#Count the missing values column wise
-
-print(df.isnull().sum())
-
-#Remove records containing missing values
-clean_df = df.dropna()
-print(clean_df)
-
-#Fill the missing values
-df["Marks"]=df["Marks"].fillna(df["Marks"].mean())
-print(df)
-
-df["Attendance"] = df["Attendance"].fillna(df["Attendance"].mean())
-print(df)
-
-#find duplicate records
-print(df.duplicated())
-
-#remove duplicate records
-df = df.drop_duplicates(subset="Name")
-print(df)
+# data = {
+#     "Name" : ["Rohan","Harshita","Chitra", "Rohan", "Ameya", "Chitra" ],
+#     "Marks" : [85,75,None,85,None,74],
+#     "Attendance" : [72,56,None,85,72,None]
+# }
+#
+# df = pd.DataFrame(data)
+#
+# #Identify Missing values
+# print(df.isnull())
+#
+# #Count the missing values column wise
+#
+# print(df.isnull().sum())
+#
+# #Remove records containing missing values
+# clean_df = df.dropna()
+# print(clean_df)
+#
+# #Fill the missing values
+# df["Marks"]=df["Marks"].fillna(df["Marks"].mean())
+# print(df)
+#
+# df["Attendance"] = df["Attendance"].fillna(df["Attendance"].mean())
+# print(df)
+#
+# #find duplicate records
+# print(df.duplicated())
+#
+# #remove duplicate records
+# df = df.drop_duplicates(subset="Name")
+# print(df)
 
 df=pd.read_csv("sales.csv")
 
@@ -195,90 +195,90 @@ print(result)
 
 # 
 
-# import pandas as pd
+import pandas as pd
 
-# df=pd.read_csv("sales.csv")
-
-
-# group1=pd.DataFrame({
-#     "Name":["Swara","Bharat"],
-#     "Marks":[85,78]
-# })
-
-# group2=pd.DataFrame({
-#     "Name":["Charu","Dev"],
-#     "Marks":[85,78]
-# })
-
-# combined=pd.concat(
-#     [group1,group2],ignore_index=True
-# )
-
-# print(combined)
+df=pd.read_csv("sales.csv")
 
 
-# # Student dataframes
-# student=pd.DataFrame({
-#     "Rno":[101,102,103],
-#     "Name":["Ashish","Charu","Dev"]
-# })
+group1=pd.DataFrame({
+    "Name":["Swara","Bharat"],
+    "Marks":[85,78]
+})
 
-# marks=pd.DataFrame({
-#     "Rno": [101,102,103],
-#     "Marks":[78,65,85],
-#     "DSA":[87,84,96],
-#     "ADBMS": [85,86,86],
-#     "NT": [74,65,68]
-# })
+group2=pd.DataFrame({
+    "Name":["Charu","Dev"],
+    "Marks":[85,78]
+})
 
-# result = pd.merge(
-#     student,marks,
-#     on="Rno"
-#     )
+combined=pd.concat(
+    [group1,group2],ignore_index=True
+)
 
-# print(result)
+print(combined)
 
 
+# Student dataframes
+student=pd.DataFrame({
+    "Rno":[101,102,103],
+    "Name":["Ashish","Charu","Dev"]
+})
+
+marks=pd.DataFrame({
+    "Rno": [101,102,103],
+    "Marks":[78,65,85],
+    "DSA":[87,84,96],
+    "ADBMS": [85,86,86],
+    "NT": [74,65,68]
+})
+
+result = pd.merge(
+    student,marks,
+    on="Rno"
+    )
+
+print(result)
 
 
 
-# ##Date and Time data
-
-# #Create a date column
-
-# sensor_data=pd.DataFrame({
-#     "Date":[
-#         "2026-12-01 09:00",
-#         "2026-12-01 10:00",
-#         "2026-12-01 11:00",
-#         "2026-12-02 09:00",
-#         "2026-12-02 10:00",
-# ],
-#     "Temperature":[25, 30, 31, 29, 31],
-#     "Humidity:":[65, 60, 58, 63, 61]
-# })
-# sensor_data["Date"]=sensor_data["Date"].dt.day
-# sensor_data["Hour"]=sensor_data["Date"].dt.hour
-# sensor_data["Month"]=sensor_data["Date"].dt.month
-# sensor_data["Year"]=sensor_data["Date"].dt.year
-
-# print(sensor_data)
 
 
-# #Extract date components
-# # sensor_data["Day"]=sensor_data["Date"].dt.daysensor
+##Date and Time data
+
+#Create a date column
+
+sensor_data=pd.DataFrame({
+    "Date":[
+        "2026-12-01 09:00",
+        "2026-12-01 10:00",
+        "2026-12-01 11:00",
+        "2026-12-02 09:00",
+        "2026-12-02 10:00",
+],
+    "Temperature":[25, 30, 31, 29, 31],
+    "Humidity:":[65, 60, 58, 63, 61]
+})
+sensor_data["Date"]=sensor_data["Date"].dt.day
+sensor_data["Hour"]=sensor_data["Date"].dt.hour
+sensor_data["Month"]=sensor_data["Date"].dt.month
+sensor_data["Year"]=sensor_data["Date"].dt.year
+
+print(sensor_data)
 
 
-# #Daily Average Temperature
-# sensor_data["Dateonly"]=sensor_data["Date"].dt.date
-# daily_avg=sensor_data.groupby(
-#     "Dateonly"
-# )["Temperature"].mean()
-# print(daily_avg)
+#Extract date components
+# sensor_data["Day"]=sensor_data["Date"].dt.daysensor
 
-# df["Revenue"]=df["Quantity"]*df["Price"]
-# print(df[["Product","Quantity","Price","Revenue"]])
-# #Data visualization using pandas
 
-# # #Bar chart product revenue
-# # df.groupby("product")["Revenue"].sum().plot(kind="bar",title="Product Revenue")
+#Daily Average Temperature
+sensor_data["Dateonly"]=sensor_data["Date"].dt.date
+daily_avg=sensor_data.groupby(
+    "Dateonly"
+)["Temperature"].mean()
+print(daily_avg)
+
+df["Revenue"]=df["Quantity"]*df["Price"]
+print(df[["Product","Quantity","Price","Revenue"]])
+#Data visualization using pandas
+
+# #Bar chart product revenue
+# df.groupby("product")["Revenue"].sum().plot(kind="bar",title="Product Revenue")
