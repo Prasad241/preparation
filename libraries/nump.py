@@ -76,4 +76,5 @@ df=pd.read_csv("sales.csv")
 # print(df["Category"].unique()) # Unique category
 
 
-print(df["Category"].value_counts())
+print(df["Category"].value_counts()) # count the occurrence of each unique category
+
